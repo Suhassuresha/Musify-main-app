@@ -1,85 +1,57 @@
-# 🎵 Musify Main App (Micro Frontend Container)
-This is the **main container application** for the Musify project, built using **React**, **Vite**, and **Module Federation**. It integrates a remote micro frontend (`music-library`) and supports **role-based access control** via local state. No Context API is used. Dark mode and play icon have been removed for simplicity.
+# Musify main app
 
-## 📦 Tech Stack
-- React + Vite
-- Tailwind CSS
-- Module Federation via `@originjs/vite-plugin-federation`
-- Vercel for deployment
+The React host application for Musify. It provides a demo sign-in screen and loads the music library from the companion repository through Vite Module Federation.
 
-## 🔧 Getting Started (Local Setup)
+## Repositories
 
-### 1️⃣ Clone Repositories
-git clone https://github.com/Suhassuresha/Musify-main-app.git
+- Host: [Musify-main-app](https://github.com/Suhassuresha/Musify-main-app)
+- Remote library: [Musify-music-library](https://github.com/Suhassuresha/Musify-music-library)
+
+## Features
+
+- React 19 interface built with Vite.
+- Demo admin and user roles, stored in browser `localStorage`.
+- Remote `MusicLibrary` component loaded from the library deployment.
+- Role-aware controls for browsing and managing the sample catalogue.
+
+## Run locally
+
+Requirements: Node.js and npm. Start the remote first, then start the host in a second terminal:
+
+```bash
 git clone https://github.com/Suhassuresha/Musify-music-library.git
+cd Musify-music-library
+npm install
+npm run dev
+```
 
-### 2️⃣ Install Dependencies
-# Main app
+```bash
+git clone https://github.com/Suhassuresha/Musify-main-app.git
 cd Musify-main-app
 npm install
-
-# Music library
-cd ../Musify-music-library
-npm install
-
-### 3️⃣ Run Locally
-Start the micro frontend first:
-cd ../Musify-music-library
 npm run dev
+```
 
-Then in a new terminal:
-cd ../Musify-main-app
-npm run dev
+Vite prints the local host URL when it starts. The federation target is configured in `vite.config.js`; update it if the remote is served from another URL.
 
-## 🌐 Live Demos
-- Main App: https://musify-main-app.vercel.app
-- Music Library: https://musify-music-library.vercel.app
+## Demo access
 
-## 🔐 Demo Credentials
-| Role  | Email              | Password  | Permissions                   |
-|-------|--------------------|-----------|-------------------------------|
-| Admin | admin@musify.com   | admin123  | Add and delete songs          |
-| User  | user@musify.com    | user123   | View, filter, and sort songs  |
+The sign-in values are hard-coded in `src/AuthContext.jsx`:
 
-🔑 Use the login screen in the main app. Authentication is simulated in-memory (no backend or real session handling).
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@musify.com` | `admin123` |
+| User | `user@musify.com` | `user123` |
 
-## 🧩 Micro Frontend Architecture
-This project uses **Module Federation** to integrate the music library into the main app.
-- `main-app` is the **host/container**
-- `music-library` is the **remote**
+These are demo-only credentials. Authentication and role selection run in the browser and do not protect data or provide real identity verification.
 
-vite.config.js in main-app:
-remotes: {
-  music_library: 'https://musify-music-library.vercel.app/assets/remoteEntry.js',
-}
+## Build
 
-The remote exposes a single component (`MusicLibrary`) which is lazily loaded by the host.
+```bash
+npm run build
+npm run preview
+```
 
-## 🛠️ Role Handling (No Context API)
-- Role is selected through login UI (email/password)
-- Stored in `localStorage`
-- Passed to `MusicLibrary` as a prop
-- No Context API or backend
+## Deployment note
 
-## ✅ Features
-- ✅ Microfrontend with Module Federation
-- ✅ Admin/User login with permissions
-- ✅ Hardcoded authentication via UI
-- ✅ Grouping, filtering, and sorting songs
-- ✅ Tailwind-based clean UI
-- ✅ Only one remote module exposed
-
-## 🚀 Deployment (Vercel)
-Both apps are deployed on Vercel:
-1. Push both repos to GitHub
-2. Link each project separately to Vercel
-3. Ensure the `remoteEntry.js` URL in the `main-app` points to the music-library deployment
-
-vite.config.js:
-remotes: {
-  music_library: 'https://musify-music-library.vercel.app/assets/remoteEntry.js',
-}
-
-## 📁 Repository Links
-- Main App (Host): https://github.com/Suhassuresha/Musify-main-app
-- Music Library (Remote): https://github.com/Suhassuresha/Musify-music-library
+The host's `vite.config.js` currently points to `https://musify-music-library.vercel.app/assets/remoteEntry.js`. Deploy the remote and confirm that URL is reachable before deploying the host. This integration is a learning project and should not be used as a security boundary.
