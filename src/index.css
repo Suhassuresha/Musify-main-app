@@ -1,7 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-body {
-  @apply bg-green-500;
-}
+:root { font-family: 'DM Sans', sans-serif; color: #f5f1fa; background: #0d0d13; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-height: 100%; margin: 0; }
+body { min-width: 340px; min-height: 100vh; }
+button, input { font: inherit; }
+::selection { background: rgba(195,166,255,.33); }

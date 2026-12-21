@@ -1,57 +1,42 @@
-# Musify main app
+# Musify
 
-The React host application for Musify. It provides a demo sign-in screen and loads the music library from the companion repository through Vite Module Federation.
-
-## Repositories
-
-- Host: [Musify-main-app](https://github.com/Suhassuresha/Musify-main-app)
-- Remote library: [Musify-music-library](https://github.com/Suhassuresha/Musify-music-library)
-
-## Features
-
-- React 19 interface built with Vite.
-- Demo admin and user roles, stored in browser `localStorage`.
-- Remote `MusicLibrary` component loaded from the library deployment.
-- Role-aware controls for browsing and managing the sample catalogue.
+Musify is a responsive independent-music discovery app. It searches Jamendo's catalog, streams tracks in an in-app player, and keeps liked tracks and playlists in the current browser.
 
 ## Run locally
 
-Requirements: Node.js and npm. Start the remote first, then start the host in a second terminal:
+Requirements: Node.js 20+ and npm.
 
 ```bash
-git clone https://github.com/Suhassuresha/Musify-music-library.git
-cd Musify-music-library
 npm install
 npm run dev
 ```
 
+The development server needs a Jamendo client ID. Create `.env.local` with the ID from your Jamendo developer app:
+
 ```bash
-git clone https://github.com/Suhassuresha/Musify-main-app.git
-cd Musify-main-app
-npm install
-npm run dev
+VITE_JAMENDO_CLIENT_ID=your_client_id
 ```
 
-Vite prints the local host URL when it starts. The federation target is configured in `vite.config.js`; update it if the remote is served from another URL.
+The client ID is a public identifier used by Jamendo's read API. `.env.local` is ignored by Git. Set the same variable in the deployment environment before building.
 
-## Demo access
+## Features
 
-The sign-in values are hard-coded in `src/AuthContext.jsx`:
+- Search the Jamendo catalog by track, artist, album, and tags.
+- Browse a set of music moods and play the returned audio streams.
+- Play, pause, skip, seek, adjust volume, and keep an upcoming queue.
+- Save liked tracks and create playlists in browser storage.
+- Open Jamendo track details or the Creative Commons license returned for a track.
+- Responsive dark interface with keyboard search shortcut (`⌘ K` / `Ctrl K`).
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@musify.com` | `admin123` |
-| User | `user@musify.com` | `user123` |
+## Architecture
 
-These are demo-only credentials. Authentication and role selection run in the browser and do not protect data or provide real identity verification.
+This is one React/Vite application. The browser calls Jamendo's read-only API directly, and the HTML audio element plays Jamendo's returned stream URL. User-specific data is stored in `localStorage`; there is no account system or backend service. The public API client ID is configurable with `VITE_JAMENDO_CLIENT_ID`.
 
-## Build
+Jamendo track licenses vary. Musify links to the returned license when available and the Jamendo track page otherwise; follow the license and Jamendo's developer terms when using or sharing music.
+
+## Build and preview
 
 ```bash
 npm run build
 npm run preview
 ```
-
-## Deployment note
-
-The host's `vite.config.js` currently points to `https://musify-music-library.vercel.app/assets/remoteEntry.js`. Deploy the remote and confirm that URL is reachable before deploying the host. This integration is a learning project and should not be used as a security boundary.
