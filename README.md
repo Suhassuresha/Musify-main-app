@@ -2,6 +2,8 @@
 
 Musify is a responsive independent-music discovery app. It searches Jamendo's catalog, streams tracks in an in-app player, and keeps liked tracks and playlists in the current browser.
 
+**Live app:** [musify-azure-alpha.vercel.app](https://musify-azure-alpha.vercel.app/)
+
 ## Run locally
 
 Requirements: Node.js 20+ and npm.
